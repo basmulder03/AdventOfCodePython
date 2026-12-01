@@ -1,33 +1,15 @@
-from collections import defaultdict
+from collections import Counter
+from heapq import nsmallest
 from math import prod
+from operator import itemgetter
 from typing import Any
 
 
 def solve_part_1(input_data: str) -> Any:
-    lines = input_data.split("\n")
-    count_dict = {}
-
-    for line in lines:
-        key = int(line)
-        if key not in count_dict:
-            count_dict[key] = 0
-        count_dict[key] = count_dict[key] + 1
-
-    ordered = sorted(count_dict.items(), key=lambda item: item[1], reverse=True)
-    sol_list = [i[0] for i in ordered[0:3]]
-    return prod(sol_list)
+    counts = Counter(input_data.split())
+    return prod(int(key) for key, _ in counts.most_common(3))
 
 
 def solve_part_2(input_data: str) -> Any:
-    lines = input_data.split("\n")
-    count_dict = {}
-
-    for line in lines:
-        key = int(line)
-        if key not in count_dict:
-            count_dict[key] = 0
-        count_dict[key] = count_dict[key] + 1
-
-    ordered = sorted(count_dict.items(), key=lambda item: item[1], reverse=False)
-    sol_list = [i[0] for i in ordered[0:3]]
-    return prod(sol_list)
+    counts = Counter(input_data.split())
+    return prod(int(key) for key, _ in nsmallest(3, counts.items(), key=itemgetter(1)))
