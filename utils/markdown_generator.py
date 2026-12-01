@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from .time_utils import format_time
 from .hardware_info import format_hardware_info
+from .markdown_table import format_table
 
 
 class MarkdownGenerator:
@@ -22,24 +23,26 @@ class MarkdownGenerator:
         output = []
         output.append("## 🎄 Solutions Overview")
         output.append("")
-        output.append("| Year | Stars ⭐ | Problems 🧩 | Runs 🏃 | Success Rate | Avg Time ⚡ | Fastest 🚀 | Slowest 🐌 |")
-        output.append("|------|----------|-------------|---------|--------------|-------------|------------|------------|")
+        headers = ["Year", "Stars", "Problems", "Runs", "Success Rate",
+                   "Avg Time", "Fastest", "Slowest"]
+        rows = []
 
         # Collect data for each year
         for year in sorted(available_years, reverse=True):
             year_summary = self.tracker.get_year_summary(year)
 
-            output.append(
-                f"| [{year}](./docs/{year}-results.md) | "
-                f"{year_summary['stars']} | "
-                f"{year_summary['total_solved']} | "
-                f"{year_summary['total_runs']} | "
-                f"{year_summary['success_rate']:.1f}% | "
-                f"{format_time(year_summary['average_time_ms'])} | "
-                f"{format_time(year_summary['fastest_time_ms'])} | "
-                f"{format_time(year_summary['slowest_time_ms'])} |"
-            )
+            rows.append([
+                f"[{year}](./docs/{year}-results.md)",
+                year_summary['stars'],
+                year_summary['total_solved'],
+                year_summary['total_runs'],
+                f"{year_summary['success_rate']:.1f}%",
+                format_time(year_summary['average_time_ms']),
+                format_time(year_summary['fastest_time_ms']),
+                format_time(year_summary['slowest_time_ms']),
+            ])
 
+        output.extend(format_table(headers, rows, ["left"] + ["right"] * 7))
         output.append("")
 
         # Add overall totals
@@ -94,8 +97,7 @@ class MarkdownGenerator:
         # Detailed table
         output.append("## Performance by Day")
         output.append("")
-        output.append("| Day | Part 1 | Part 2 | Total | Status |")
-        output.append("|-----|--------|--------|-------|--------|")
+        rows = []
 
         # Include all days that have been attempted
         all_days = set(days_data.keys()) | set(completion_status.keys())
@@ -120,27 +122,8 @@ class MarkdownGenerator:
                 part2_time = "—"
                 part2_result = ""
 
-            # Determine status based on correct answers
-            part1_correct = day_status.get(1, False)
-            part2_correct = day_status.get(2, False)
-            part1_attempted = 1 in day_data
-            part2_attempted = 2 in day_data
-
-            # Build status string
-            if part1_correct and part2_correct:
-                status = "⭐⭐"
-            elif part1_correct:
-                status = "⭐" + ("☆" if part2_attempted else "")
-            elif part2_correct:
-                status = ("☆" if part1_attempted else "") + "⭐"
-            elif part1_attempted and part2_attempted:
-                status = "☆☆"
-            elif part1_attempted:
-                status = "☆"
-            elif part2_attempted:
-                status = "☆"
-            else:
-                status = "—"
+            # Stars earned, based on correct answers
+            stars = sum(bool(day_status.get(part, False)) for part in (1, 2))
 
             # Total time
             if 1 in day_data and 2 in day_data:
@@ -153,8 +136,10 @@ class MarkdownGenerator:
             else:
                 total_str = "—"
 
-            output.append(f"| {day:2d} | {part1_time:>7} | {part2_time:>7} | {total_str:>7} | {status} |")
+            rows.append([day, part1_time, part2_time, total_str, f"{stars}/2"])
 
+        output.extend(format_table(["Day", "Part 1", "Part 2", "Total", "Stars"], rows,
+                                   ["right"] * 4 + ["center"]))
         output.append("")
 
         # Performance distribution
@@ -211,18 +196,19 @@ class MarkdownGenerator:
         # Run History
         output.append("## Run History")
         output.append("")
-        output.append("| Timestamp | Part | Status | Time | Result |")
-        output.append("|-----------|------|--------|------|--------|")
+        rows = []
 
         for run in history[:50]:  # Show last 50 runs
             timestamp = run['timestamp']
             part = run['part']
-            status = "✅" if run['success'] else "❌"
+            status = "ok" if run['success'] else "failed"
             time_str = format_time(run['execution_time_ms']) if run['success'] else "—"
             result = str(run['result'])[:30] if run['success'] else run.get('error_message', 'Error')[:30]
 
-            output.append(f"| {timestamp} | {part} | {status} | {time_str} | {result} |")
+            rows.append([timestamp, part, status, time_str, result])
 
+        output.extend(format_table(["Timestamp", "Part", "Status", "Time", "Result"], rows,
+                                   ["left", "center", "center", "right", "left"]))
         output.append("")
         output.append(f"*Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*")
 

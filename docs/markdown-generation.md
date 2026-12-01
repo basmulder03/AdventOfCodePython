@@ -87,10 +87,10 @@ Example:
 ```markdown
 ## 🎄 Solutions Overview
 
-| Year | Stars ⭐ | Problems 🧩 | Runs 🏃 | Success Rate | Avg Time ⚡ | Fastest 🚀 | Slowest 🐌 |
-|------|----------|-------------|---------|--------------|-------------|------------|------------|
-| [2025](./docs/2025-results.md) | 6 | 6 | 18 | 83.3% | 147.7ms | 556.5μs | 771.9ms |
-| [2015](./docs/2015-results.md) | 50 | 50 | 100 | 91.0% | 633.8ms | 0.2μs | 11.54s |
+| Year                           | Stars | Problems | Runs | Success Rate | Avg Time | Fastest | Slowest |
+|:-------------------------------|------:|---------:|-----:|-------------:|---------:|--------:|--------:|
+| [2025](./docs/2025-results.md) |     6 |        6 |   18 |        83.3% |  147.7ms | 556.5μs | 771.9ms |
+| [2015](./docs/2015-results.md) |    50 |       50 |  100 |        91.0% |  633.8ms |   0.2μs |  11.54s |
 ```
 
 ### Year Results (docs/{year}-results.md)
@@ -98,7 +98,7 @@ Example:
 Each year file includes:
 - Year summary statistics
 - **System/Hardware information** (OS, Python version, CPU details)
-- Performance by day table (with star indicators)
+- Performance by day table (with stars earned per day)
 - Performance distribution (fast/medium/slow)
 - Links back to main README
 
@@ -117,9 +117,9 @@ Example structure:
 ...
 
 ## Performance by Day
-| Day | Part 1 | Part 2 | Total | Status |
-|-----|--------|--------|-------|--------|
-|  1 | 556.5μs | 750.7μs |   1.3ms | ⭐⭐ |
+| Day |  Part 1 |  Part 2 | Total | Stars |
+|----:|--------:|--------:|------:|:-----:|
+|   1 | 556.5μs | 750.7μs | 1.3ms |  2/2  |
 ...
 ```
 

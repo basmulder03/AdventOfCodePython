@@ -3,6 +3,7 @@ Statistics generation utilities.
 """
 from typing import Optional
 from .time_utils import format_time
+from .markdown_table import format_table
 
 
 class StatsGenerator:
@@ -92,11 +93,8 @@ class StatsGenerator:
             if for_readme:
                 # Markdown table format
                 output.append("")
-                output.append("| Day | Part 1 | Part 2 | Total |")
-                output.append("|-----|--------|--------|-------|")
-                for row in table_rows:
-                    day, part1, part2, total = row
-                    output.append(f"| {day:2d} | {part1:>7} | {part2:>7} | {total:>7} |")
+                output.extend(format_table(["Day", "Part 1", "Part 2", "Total"],
+                                           table_rows, ["right"] * 4))
             else:
                 # Terminal-friendly table format
                 output.append("")

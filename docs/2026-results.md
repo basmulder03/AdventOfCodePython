@@ -4,7 +4,7 @@
 
 ## Year Summary
 
-- ⭐ **Stars**: 0
+- ⭐ **Stars**: 2
 - 🧩 **Problems Solved**: 2
 - 🏃 **Total Runs**: 38 (84.2% success)
 - ⚡ **Average Time**: 0.8ms
@@ -20,9 +20,9 @@
 
 ## Performance by Day
 
-| Day | Part 1 | Part 2 | Total | Status |
-|-----|--------|--------|-------|--------|
-|  1 |   0.3ms |   0.3ms |   0.6ms | ☆☆ |
+| Day | Part 1 | Part 2 | Total | Stars |
+|----:|-------:|-------:|------:|:-----:|
+|   1 |  0.3ms |  0.3ms | 0.6ms |  2/2  |
 
 ## Performance Distribution
 
@@ -30,4 +30,4 @@
 - ⚡ **Medium** (10ms - 1s): 0 problems
 - 🐌 **Slow** (≥ 1s): 0 problems
 
-*Last updated: 2026-12-01 07:24:43*
+*Last updated: 2026-12-01 07:44:50*

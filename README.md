@@ -76,27 +76,27 @@ python main.py --update-markdown --markdown-all
 <!-- STATS_START -->
 ## 🎄 Solutions Overview
 
-| Year | Stars ⭐ | Problems 🧩 | Runs 🏃 | Success Rate | Avg Time ⚡ | Fastest 🚀 | Slowest 🐌 |
-|------|----------|-------------|---------|--------------|-------------|------------|------------|
-| [2026](./docs/2026-results.md) | 0 | 2 | 38 | 84.2% | 0.8ms | 0.3ms | 4.4ms |
-| [2025](./docs/2025-results.md) | 24 | 24 | 567 | 98.1% | 263.9ms | 0.2μs | 7.88s |
-| [2024](./docs/2024-results.md) | 50 | 2 | 61 | 100.0% | 6.7μs | 0.2μs | 0.3ms |
-| [2023](./docs/2023-results.md) | 50 | 15 | 603 | 77.9% | 27.1ms | 0.4μs | 712.2ms |
-| [2022](./docs/2022-results.md) | 50 | 2 | 61 | 100.0% | 6.9μs | 0.3μs | 0.3ms |
-| [2021](./docs/2021-results.md) | 6 | 6 | 210 | 85.7% | 0.7ms | 0.2ms | 3.3ms |
-| [2017](./docs/2017-results.md) | 49 | 50 | 1217 | 89.0% | 663.3ms | 0.6μs | 8.36s |
-| [2016](./docs/2016-results.md) | 50 | 50 | 2102 | 98.9% | 1.45s | 0.1μs | 28.77s |
-| [2015](./docs/2015-results.md) | 50 | 50 | 2104 | 95.7% | 345.9ms | 0.2μs | 11.54s |
+| Year                           | Stars | Problems | Runs | Success Rate | Avg Time | Fastest | Slowest |
+|:-------------------------------|------:|---------:|-----:|-------------:|---------:|--------:|--------:|
+| [2026](./docs/2026-results.md) |     2 |        2 |   38 |        84.2% |    0.8ms |   0.3ms |   4.4ms |
+| [2025](./docs/2025-results.md) |    24 |       23 |  532 |        98.1% |  281.1ms |   0.1ms |   7.88s |
+| [2024](./docs/2024-results.md) |    50 |        1 |   30 |       100.0% |    1.3μs |   0.3μs |   4.6μs |
+| [2023](./docs/2023-results.md) |    50 |       15 |  560 |        83.9% |   27.1ms |   0.4μs | 712.2ms |
+| [2022](./docs/2022-results.md) |    50 |        1 |   30 |       100.0% |    1.6μs |   0.3μs |   3.3μs |
+| [2021](./docs/2021-results.md) |     6 |        6 |  210 |        85.7% |    0.7ms |   0.2ms |   3.3ms |
+| [2017](./docs/2017-results.md) |    49 |       49 | 1195 |        89.8% |  669.4ms |  19.5μs |   8.36s |
+| [2016](./docs/2016-results.md) |    50 |       49 | 2060 |        98.8% |    1.48s |   0.4μs |  28.77s |
+| [2015](./docs/2015-results.md) |    50 |       49 | 2060 |        95.6% |  353.7ms |   1.6μs |  11.54s |
 
 ### Overall Totals
-- ⭐ **Total Stars**: 331
-- 🧩 **Total Problems Solved**: 201
-- 🏃 **Total Runs**: 6963 (93.9% success)
-- ⚡ **Average Time**: 703.1ms
-- 🚀 **Fastest Time**: 0.1μs
+- ⭐ **Total Stars**: 333
+- 🧩 **Total Problems Solved**: 195
+- 🏃 **Total Runs**: 6715 (94.5% success)
+- ⚡ **Average Time**: 724.4ms
+- 🚀 **Fastest Time**: 0.3μs
 - 🐌 **Slowest Time**: 28.77s
 
-*Last updated: 2026-12-01 07:24:43*
+*Last updated: 2026-12-01 07:44:50*
 <!-- STATS_END -->
 
 ## 📋 Requirements

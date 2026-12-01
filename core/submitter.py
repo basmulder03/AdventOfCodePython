@@ -5,6 +5,7 @@ import re
 import requests
 from pathlib import Path
 from typing import List, Tuple
+from .http_client import create_session
 from .year_config import get_max_day
 
 try:
@@ -18,7 +19,7 @@ class AOCSubmitter:
     """Handles submissions to Advent of Code website."""
 
     def __init__(self, session_cookie: str = None):
-        self.session = requests.Session()
+        self.session = create_session()
         if session_cookie:
             self.session.cookies.set('session', session_cookie, domain='.adventofcode.com')
         else:

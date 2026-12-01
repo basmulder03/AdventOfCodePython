@@ -2,8 +2,8 @@
 Input handling functionality for Advent of Code solutions.
 """
 import os
-import requests
 from datetime import datetime, timezone
+from .http_client import create_session
 from .year_config import get_max_day
 
 
@@ -81,12 +81,8 @@ class InputHandler:
         session_cookie = self._get_session_cookie()
 
         # Create a session and authenticate with the AOC website
-        session = requests.Session()
+        session = create_session()
         session.cookies.update({"session": session_cookie})
-        # Set a proper user agent with GitHub repo to make Eric happy
-        session.headers.update({
-            "User-Agent": "https://github.com/basmulder03/AdventOfCodePython"
-        })
 
         response = session.get(f"https://adventofcode.com/{year}/day/{day}/input")
 
@@ -95,10 +91,6 @@ class InputHandler:
             new_cookie = input(
                 "Your session cookie is no longer valid. Please enter a new one: ")
             session.cookies.update({"session": new_cookie})
-            # Ensure user agent is still set for retry request
-            session.headers.update({
-                "User-Agent": "https://github.com/basmulder03/AdventOfCodePython"
-            })
             response = session.get(f"https://adventofcode.com/{year}/day/{day}/input")
             # Save the new cookie to the file
             with open(self.cookie_filename, "w+") as f:

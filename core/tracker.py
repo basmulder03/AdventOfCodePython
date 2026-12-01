@@ -6,6 +6,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import hashlib
+from .year_config import get_max_day
+
+# SQL filter for runs of real puzzles. The last day of a year has a single puzzle: its
+# part 2 is a free star, so those runs say nothing about performance.
+# Queries using this need get_max_day registered as the SQL function max_day.
+PUZZLE_RUNS = "NOT (part = 2 AND day = max_day(year))"
 
 
 class AOCTracker:
@@ -249,7 +255,8 @@ class AOCTracker:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
 
-            where_clause = "WHERE success = 1 AND is_sample = 0"
+            conn.create_function("max_day", 1, get_max_day)
+            where_clause = f"WHERE success = 1 AND is_sample = 0 AND {PUZZLE_RUNS}"
             params = []
             if year:
                 where_clause += " AND year = ?"
@@ -306,23 +313,23 @@ class AOCTracker:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
 
+            conn.create_function("max_day", 1, get_max_day)
+
             where_clause = ""
             params = []
             if year:
                 where_clause = "WHERE year = ?"
                 params.append(year)
 
-            # Total problems solved
-            additional_where = " AND success = 1"
-            if where_clause:
-                full_where = where_clause + additional_where
-            else:
-                full_where = "WHERE success = 1"
+            # Runs and timings only cover real puzzles, stars further down count everything
+            runs_where = f"{where_clause} AND {PUZZLE_RUNS}" if year else f"WHERE {PUZZLE_RUNS}"
+            success_where = f"{runs_where} AND success = 1"
 
+            # Total problems solved
             cursor.execute(f"""
                 SELECT COUNT(DISTINCT year || '-' || day || '-' || part)
                 FROM runs 
-                {full_where}
+                {success_where}
             """, params)
             total_solved = cursor.fetchone()[0]
 
@@ -330,24 +337,18 @@ class AOCTracker:
             cursor.execute(f"""
                 SELECT COUNT(*), SUM(CASE WHEN success = 1 THEN 1 ELSE 0 END)
                 FROM runs 
-                {where_clause if where_clause else ""}
+                {runs_where}
             """, params)
             total_runs, successful_runs = cursor.fetchone()
 
             # Best times
-            success_where = " AND success = 1"
-            if where_clause:
-                times_where = where_clause + success_where
-            else:
-                times_where = "WHERE success = 1"
-
             cursor.execute(f"""
                 SELECT 
                     MIN(execution_time_ms) as fastest,
                     MAX(execution_time_ms) as slowest,
                     AVG(execution_time_ms) as average
                 FROM runs 
-                {times_where}
+                {success_where}
             """, params)
             times = cursor.fetchone()
 
