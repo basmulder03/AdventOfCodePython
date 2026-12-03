@@ -2,16 +2,11 @@
 Year-specific configuration for Advent of Code.
 
 This module handles special cases for different years, such as:
-- Years with fewer than 25 days (e.g., 2025 only has 12 days)
+- Event length (25 days up to 2024, 12 days from 2025 onwards)
 - Last day logic (traditionally, the last day only has part 1)
 """
-from typing import Dict
-
-
-# Years with non-standard number of days
-SPECIAL_YEARS: Dict[int, int] = {
-    2025: 12,  # 2025 only has 12 days instead of the usual 25
-}
+# From this year onwards, Advent of Code has 12 puzzles instead of 25
+FIRST_SHORT_YEAR = 2025
 
 
 def get_max_day(year: int) -> int:
@@ -22,9 +17,9 @@ def get_max_day(year: int) -> int:
         year: The AOC year
 
     Returns:
-        The maximum day number (typically 25, but can be different for special years)
+        The maximum day number (25 before FIRST_SHORT_YEAR, 12 from then on)
     """
-    return SPECIAL_YEARS.get(year, 25)
+    return 12 if year >= FIRST_SHORT_YEAR else 25
 
 
 def is_last_day(year: int, day: int) -> bool:
@@ -81,7 +76,7 @@ def get_required_stars_for_last_day_part2(year: int) -> int:
         year: The AOC year
 
     Returns:
-        Number of stars required (e.g., 49 for 25-day years, 23 for 2025's 12-day event)
+        Number of stars required (e.g., 49 for 25-day years, 23 for 12-day events)
 
     Examples:
         >>> get_required_stars_for_last_day_part2(2023)  # 25 days
