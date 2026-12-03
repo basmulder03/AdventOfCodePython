@@ -78,7 +78,7 @@ python main.py --update-markdown --markdown-all
 
 | Year                           | Stars | Problems | Runs | Success Rate | Avg Time | Fastest | Slowest |
 |:-------------------------------|------:|---------:|-----:|-------------:|---------:|--------:|--------:|
-| [2026](./docs/2026-results.md) |     4 |        4 |   43 |        83.7% |    0.8ms |   0.1ms |   4.4ms |
+| [2026](./docs/2026-results.md) |     6 |        6 |  127 |        94.5% |   30.9ms |   0.1ms | 168.2ms |
 | [2025](./docs/2025-results.md) |    24 |       23 |  532 |        98.1% |  281.1ms |   0.1ms |   7.88s |
 | [2024](./docs/2024-results.md) |    50 |        1 |   30 |       100.0% |    1.3μs |   0.3μs |   4.6μs |
 | [2023](./docs/2023-results.md) |    50 |       15 |  560 |        83.9% |   27.1ms |   0.4μs | 712.2ms |
@@ -89,14 +89,14 @@ python main.py --update-markdown --markdown-all
 | [2015](./docs/2015-results.md) |    50 |       49 | 2060 |        95.6% |  353.7ms |   1.6μs |  11.54s |
 
 ### Overall Totals
-- ⭐ **Total Stars**: 335
-- 🧩 **Total Problems Solved**: 197
-- 🏃 **Total Runs**: 6720 (94.4% success)
-- ⚡ **Average Time**: 724.0ms
+- ⭐ **Total Stars**: 337
+- 🧩 **Total Problems Solved**: 199
+- 🏃 **Total Runs**: 6804 (94.5% success)
+- ⚡ **Average Time**: 715.1ms
 - 🚀 **Fastest Time**: 0.3μs
 - 🐌 **Slowest Time**: 28.77s
 
-*Last updated: 2026-12-02 06:23:38*
+*Last updated: 2026-12-03 07:28:11*
 <!-- STATS_END -->
 
 ## 📋 Requirements

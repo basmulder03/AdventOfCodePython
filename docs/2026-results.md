@@ -4,31 +4,32 @@
 
 ## Year Summary
 
-- ⭐ **Stars**: 4
-- 🧩 **Problems Solved**: 4
-- 🏃 **Total Runs**: 43 (83.7% success)
-- ⚡ **Average Time**: 0.8ms
+- ⭐ **Stars**: 6
+- 🧩 **Problems Solved**: 6
+- 🏃 **Total Runs**: 127 (94.5% success)
+- ⚡ **Average Time**: 30.9ms
 - 🚀 **Fastest Time**: 0.1ms
-- 🐌 **Slowest Time**: 4.4ms
+- 🐌 **Slowest Time**: 168.2ms
 
 ## 💻 System Information
 
-- **OS**: Linux 7.0.0-44-generic
-- **Python**: 3.12.3
-- **Processor**: x86_64
-- **CPU Cores**: 24
+- **OS**: Windows 11
+- **Python**: 3.15.2
+- **Processor**: AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD
+- **CPU Cores**: 8
 
 ## Performance by Day
 
-| Day | Part 1 | Part 2 | Total | Stars |
-|----:|-------:|-------:|------:|:-----:|
-|   1 |  0.3ms |  0.3ms | 0.6ms |  2/2  |
-|   2 |  0.3ms |  0.1ms | 0.4ms |  2/2  |
+| Day | Part 1 |  Part 2 |   Total | Stars |
+|----:|-------:|--------:|--------:|:-----:|
+|   1 |  0.3ms |   0.3ms |   0.6ms |  2/2  |
+|   2 |  0.1ms |   0.1ms |   0.2ms |  2/2  |
+|   3 |  1.6ms | 159.3ms | 161.0ms |  2/2  |
 
 ## Performance Distribution
 
-- 🚀 **Fast** (< 10ms): 4 problems
-- ⚡ **Medium** (10ms - 1s): 0 problems
+- 🚀 **Fast** (< 10ms): 5 problems
+- ⚡ **Medium** (10ms - 1s): 1 problems
 - 🐌 **Slow** (≥ 1s): 0 problems
 
-*Last updated: 2026-12-02 06:23:38*
+*Last updated: 2026-12-03 07:28:11*
