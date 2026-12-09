@@ -4,10 +4,10 @@
 
 ## Year Summary
 
-- ⭐ **Stars**: 16
-- 🧩 **Problems Solved**: 16
-- 🏃 **Total Runs**: 270 (96.7% success)
-- ⚡ **Average Time**: 28.6ms
+- ⭐ **Stars**: 18
+- 🧩 **Problems Solved**: 18
+- 🏃 **Total Runs**: 294 (96.6% success)
+- ⚡ **Average Time**: 48.8ms
 - 🚀 **Fastest Time**: 25.7μs
 - 🐌 **Slowest Time**: 1.31s
 
@@ -20,21 +20,22 @@
 
 ## Performance by Day
 
-| Day | Part 1 |  Part 2 |   Total | Stars |
-|----:|-------:|--------:|--------:|:-----:|
-|   1 |  0.3ms |   0.3ms |   0.6ms |  2/2  |
-|   2 |  0.1ms |   0.1ms |   0.2ms |  2/2  |
-|   3 |  1.6ms | 159.3ms | 161.0ms |  2/2  |
-|   4 |  9.5ms |   4.8ms |  14.4ms |  2/2  |
-|   5 | 34.2μs |  14.8ms |  14.8ms |  2/2  |
-|   6 |  2.3ms |   2.1ms |   4.4ms |  2/2  |
-|   7 |  1.9ms |   0.2ms |   2.1ms |  2/2  |
-|   8 | 25.7μs |   0.1ms |   0.1ms |  2/2  |
+| Day |  Part 1 |  Part 2 |   Total | Stars |
+|----:|--------:|--------:|--------:|:-----:|
+|   1 |   0.3ms |   0.3ms |   0.6ms |  2/2  |
+|   2 |   0.1ms |   0.1ms |   0.2ms |  2/2  |
+|   3 |   1.6ms | 159.3ms | 161.0ms |  2/2  |
+|   4 |   9.5ms |   4.8ms |  14.4ms |  2/2  |
+|   5 |  34.2μs |  14.8ms |  14.8ms |  2/2  |
+|   6 |   2.3ms |   2.1ms |   4.4ms |  2/2  |
+|   7 |   1.9ms |   0.2ms |   2.1ms |  2/2  |
+|   8 |  25.7μs |   0.1ms |   0.1ms |  2/2  |
+|   9 | 429.5ms | 110.5ms | 540.0ms |  2/2  |
 
 ## Performance Distribution
 
 - 🚀 **Fast** (< 10ms): 14 problems
-- ⚡ **Medium** (10ms - 1s): 2 problems
+- ⚡ **Medium** (10ms - 1s): 4 problems
 - 🐌 **Slow** (≥ 1s): 0 problems
 
-*Last updated: 2026-12-08 07:46:51*
+*Last updated: 2026-12-09 09:04:11*
